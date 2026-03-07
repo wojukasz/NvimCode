@@ -1,0 +1,137 @@
+[
+  // NvimCode — AntiGravity / VS Code keybindings for vscode-neovim
+  //
+  // Principle: only bindings that CANNOT live in Neovim belong here.
+  // These all require VSCode-side "when" clauses to work correctly.
+  //
+  // Apply via "Preferences: Open Keyboard Shortcuts (JSON)" or
+  // "Open Profile Keyboard Shortcuts (JSON)" if using a dedicated profile.
+
+  // ── Split / editor group navigation ────────────────────────────────────────
+  //
+  // Ctrl+h/j/k/l to move focus between editor groups (Vim-style splits).
+  // Disabled in terminal focus so the keys work normally in the shell.
+  // Ctrl+j/k also disabled when suggest widget or quick open is active.
+
+  {
+    "key": "ctrl+h",
+    "command": "workbench.action.focusLeftGroup",
+    "when": "editorTextFocus && !terminalFocus"
+  },
+  {
+    "key": "ctrl+l",
+    "command": "workbench.action.focusRightGroup",
+    "when": "editorTextFocus && !terminalFocus"
+  },
+  {
+    "key": "ctrl+j",
+    "command": "workbench.action.focusBelowGroup",
+    "when": "editorTextFocus && !terminalFocus && !suggestWidgetVisible && !inQuickOpen"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "workbench.action.focusAboveGroup",
+    "when": "editorTextFocus && !terminalFocus && !suggestWidgetVisible && !inQuickOpen"
+  },
+
+  // ── Terminal toggle — Ctrl+; ────────────────────────────────────────────────
+  //
+  // Bidirectional: editor → terminal, terminal → editor.
+  // Does not close the terminal panel; just shifts focus.
+
+  {
+    "key": "ctrl+;",
+    "command": "workbench.action.terminal.focus",
+    "when": "!terminalFocus"
+  },
+  {
+    "key": "ctrl+;",
+    "command": "workbench.action.focusActiveEditorGroup",
+    "when": "terminalFocus"
+  },
+
+  // ── Suggestion widget navigation — Ctrl+j/k ────────────────────────────────
+  //
+  // vscode-neovim is not active when the completion/suggest widget is open —
+  // VSCode owns completion; Neovim's cmp/blink are disabled in VSCode context.
+  // These make Ctrl+j/k navigate the suggestion list with the same muscle memory
+  // used for normal-mode movement.
+  //
+  // No conflict with split navigation above: Ctrl+j/k for splits explicitly
+  // excludes suggestWidgetVisible in its "when" clause.
+
+  {
+    "key": "ctrl+j",
+    "command": "selectNextSuggestion",
+    "when": "suggestWidgetVisible"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "selectPrevSuggestion",
+    "when": "suggestWidgetVisible"
+  },
+
+  // ── Quick Open navigation — Ctrl+j/k ───────────────────────────────────────
+  //
+  // Quick Open (Ctrl+P), command palette (Ctrl+Shift+P), and other quick pickers
+  // are VSCode panels — vscode-neovim is not active inside them. Ctrl+j/k moves
+  // through the result list. Split navigation above excludes inQuickOpen, so
+  // there is no conflict.
+
+  {
+    "key": "ctrl+j",
+    "command": "workbench.action.quickOpenSelectNext",
+    "when": "inQuickOpen"
+  },
+  {
+    "key": "ctrl+k",
+    "command": "workbench.action.quickOpenSelectPrevious",
+    "when": "inQuickOpen"
+  },
+
+  // ── VSCode list navigation — j/k ───────────────────────────────────────────
+  //
+  // When any VSCode list has focus (file explorer, search results, problems
+  // panel, references panel, outline, etc.) vscode-neovim is NOT active — these
+  // are not Neovim buffers. Bare j/k navigate the focused list.
+  //
+  // settings.json sets workbench.list.automaticKeyboardNavigation: false, which
+  // prevents j/k from triggering type-ahead search — these bindings replace that
+  // with intentional Vim-style navigation.
+  //
+  // !inputFocus prevents firing when a rename box or filter input inside the
+  // list is focused.
+
+  {
+    "key": "j",
+    "command": "list.focusDown",
+    "when": "listFocus && !inputFocus"
+  },
+  {
+    "key": "k",
+    "command": "list.focusUp",
+    "when": "listFocus && !inputFocus"
+  },
+
+  // ── File explorer — h/l collapse/expand ────────────────────────────────────
+  //
+  // j/k navigation in the explorer is covered by the listFocus bindings above.
+  // h/l add the remaining Vim directional semantics for tree navigation:
+  //   h = collapse folder (or move focus to parent)
+  //   l = expand folder / open file
+  //
+  // filesExplorerFocus is more specific than listFocus — this prevents h/l from
+  // interfering with other list panels (search results, problems) where h and l
+  // have no meaningful list-navigation role.
+
+  {
+    "key": "h",
+    "command": "list.collapse",
+    "when": "filesExplorerFocus && !inputFocus"
+  },
+  {
+    "key": "l",
+    "command": "list.select",
+    "when": "filesExplorerFocus && !inputFocus"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  // NvimCode — AntiGravity / VS Code settings for vscode-neovim
+  //
+  // Required extension: asvetliakov.vscode-neovim
+  // Do NOT install vscodevim.vim alongside this — they will conflict.
+  //
+  // SETUP:
+  // Apply via "Preferences: Open User Settings (JSON)" or
+  // "Open Profile Settings (JSON)" if using a dedicated profile.
+  //
+  // Replace <user> with your Linux username.
+
+  // ── vscode-neovim bridge ───────────────────────────────────────────────────
+  //
+  // Neovim binary: /usr/bin/nvim is the canonical path for Arch Linux (pacman).
+  // Verified present on this system (Neovim v0.11+).
+  //
+  // WSL note: vscode-neovim.useWSL is for Windows-side VS Code connecting to
+  // WSL via a remote extension. It is NOT needed here — AntiGravity runs
+  // natively inside WSL and sees Linux paths directly.
+  "vscode-neovim.neovimExecutablePaths.linux": "/usr/bin/nvim",
+  "vscode-neovim.neovimInitVimPaths.linux": "/home/<user>/.config/nvim/init.lua",
+
+  // Run the extension in a dedicated thread — critical for eliminating input lag
+  "extensions.experimental.affinity": {
+    "asvetliakov.vscode-neovim": 1
+  },
+
+  // ── Editor appearance ──────────────────────────────────────────────────────
+  "editor.lineNumbers": "relative",
+
+  // ── Workbench behaviour ────────────────────────────────────────────────────
+  //
+  // Prevent sidebar tree views (file explorer, SCM, etc.) from intercepting
+  // vim navigation keys (j/k/l/h) for their own "type-to-search" feature.
+  // Without this, focusing the explorer and pressing j/k moves the tree cursor
+  // instead of passing the keys through to vscode-neovim.
+  "workbench.list.automaticKeyboardNavigation": false
+}
